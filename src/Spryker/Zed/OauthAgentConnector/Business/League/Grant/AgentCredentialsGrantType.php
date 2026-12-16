@@ -18,6 +18,9 @@ use Psr\Http\Message\ServerRequestInterface;
 use Spryker\Zed\Oauth\Business\Model\League\Grant\GrantTypeInterface;
 use Spryker\Zed\OauthAgentConnector\OauthAgentConnectorConfig;
 
+/**
+ * @property \Spryker\Zed\Oauth\Business\Model\League\Repositories\UserRepositoryInterface $userRepository
+ */
 class AgentCredentialsGrantType extends AbstractGrant implements GrantTypeInterface
 {
     /**
@@ -34,11 +37,6 @@ class AgentCredentialsGrantType extends AbstractGrant implements GrantTypeInterf
      * @var string
      */
     protected const REQUEST_PARAMETER_SCOPE = 'scope';
-
-    /**
-     * @var \Spryker\Zed\Oauth\Business\Model\League\Repositories\UserRepositoryInterface
-     */
-    protected $userRepository;
 
     public function respondToAccessTokenRequest(
         ServerRequestInterface $request,
